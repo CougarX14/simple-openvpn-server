@@ -89,11 +89,17 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
-      "apiVersion": "[variables('apiVersion')]",
       "location": "[resourceGroup().location]",
+      "kind": "StorageV2",
+      "sku": {
+          "name": "[variables('storageAccountType')]"
+      },
       "properties": {
-        "accountType": "[variables('storageAccountType')]"
+          "supportsHttpsTrafficOnly": true,
+          "minimumTlsVersion": "TLS1_2",
+          "allowBlobPublicAccess": false
       }
     },
     {
